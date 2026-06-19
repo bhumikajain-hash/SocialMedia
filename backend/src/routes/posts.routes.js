@@ -8,7 +8,7 @@ const { createPostController } = require('../controllers/post.controller')
 
 const upload = multer({storage: multer.memoryStorage()})
 
-router.post('/', socialmiddleware, upload.single('image'), createPostController)
+router.post('/',  upload.single('image'),  socialmiddleware, createPostController)
 
 
 module.exports = router;

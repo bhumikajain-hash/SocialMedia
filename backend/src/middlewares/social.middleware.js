@@ -11,6 +11,7 @@ async function socialmiddleware(req, res, next) {
     
         try{
             const decoded = jwt.verify(token, process.env.JWT_SECRET_KEY)
+            // @ts-ignore
             const user = await userModel.findOne({_id: decoded.userId})
             req.user = user
             next()
