@@ -18,7 +18,16 @@ const createPostController = async (req,res) =>{
         const caption = await generateCaption(base64Image);
         console.log("AI returned:", caption);
 
-        res.status(201).json({ caption, result });
+        const newPost = await postModel.create({
+            caption: caption,
+            image: result.url,
+            user: req.user_id
+        })
+
+        res.status(201).json({ 
+            message: "Post created Successfully",
+            newPost
+        });
         
     } catch (error) {
         console.error("AI Service Error:", error.message);
